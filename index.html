@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code — Sumit's Setup Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --border: #e8e8e4;
+  --text: #1a1a1a;
+  --text-dim: #6b6b6b;
+  --accent: #d4763a;
+  --accent-soft: rgba(212, 118, 58, 0.08);
+  --green: #16a34a;
+  --green-soft: rgba(22, 163, 74, 0.08);
+  --blue: #2563eb;
+  --blue-soft: rgba(37, 99, 235, 0.06);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 24px 120px;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 60px 0 48px;
+}
+.hero h1 {
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.hero h1 span { color: var(--accent); }
+.hero p {
+  font-size: 18px;
+  color: var(--text-dim);
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Big number steps */
+.step {
+  margin: 48px 0;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  position: relative;
+}
+.step-badge {
+  position: absolute;
+  top: -14px; left: 28px;
+  background: var(--accent);
+  color: white;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+}
+.step h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  margin-top: 4px;
+}
+.step > p {
+  font-size: 16px;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+/* Code blocks */
+.code-block {
+  background: #1a1a2e;
+  border-radius: 12px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #12121f;
+}
+.code-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8888a0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.code-copy {
+  background: none;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #aaa;
+  font-size: 12px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+}
+.code-copy:hover { color: var(--accent); border-color: var(--accent); }
+.code-copy.copied { color: #4ade80; border-color: #4ade80; }
+pre {
+  padding: 20px;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #e4e4ef;
+}
+
+/* Instruction list */
+.instructions {
+  list-style: none;
+  margin: 16px 0;
+  counter-reset: inst;
+}
+.instructions li {
+  padding: 12px 0 12px 44px;
+  position: relative;
+  font-size: 16px;
+  border-bottom: 1px solid var(--border);
+  counter-increment: inst;
+}
+.instructions li:last-child { border-bottom: none; }
+.instructions li::before {
+  content: counter(inst);
+  position: absolute;
+  left: 0; top: 12px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* What you'll see box */
+.expect {
+  background: var(--green-soft);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  font-size: 15px;
+  color: var(--green);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.expect-icon { font-size: 20px; flex-shrink: 0; }
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 8px 0;
+}
+
+/* Celebration */
+.celebration {
+  text-align: center;
+  padding: 48px 0;
+  margin-top: 24px;
+}
+.celebration .emoji { font-size: 56px; margin-bottom: 16px; }
+.celebration h2 {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+.celebration p {
+  font-size: 17px;
+  color: var(--text-dim);
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* Cheat sheet */
+.cheatsheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin: 40px 0;
+}
+.cheatsheet h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.cheat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+.cheat-row:last-child { border-bottom: none; }
+.cheat-cmd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.cheat-desc { color: var(--text-dim); }
+
+/* Troubleshooting */
+.trouble-section {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 2px solid var(--border);
+}
+.trouble-section h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--text-dim);
+}
+.trouble-section > p {
+  font-size: 15px;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 8px 0;
+  overflow: hidden;
+}
+summary {
+  padding: 14px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dim);
+}
+summary:hover { color: var(--text); }
+summary::before {
+  content: '+';
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+details[open] summary::before { content: '−'; }
+details[open] summary { color: var(--text); }
+.details-content {
+  padding: 0 20px 16px;
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+.details-content pre {
+  background: #1a1a2e;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #e4e4ef;
+}
+.details-content ol { padding-left: 20px; margin-top: 8px; }
+.details-content ol li { margin-bottom: 6px; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 48px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.footer a { color: var(--accent); text-decoration: none; }
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: var(--accent);
+  z-index: 1000;
+  transition: width 0.1s;
+}
+
+/* Before you start */
+.prereq {
+  background: var(--blue-soft);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 32px 0;
+  font-size: 15px;
+}
+.prereq-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--blue);
+}
+.prereq p { color: var(--text-dim); margin: 0; }
+.prereq a { color: var(--blue); }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Hey Sumit!<br>Let's set up <span>Claude Code</span></h1>
+    <p>4 steps, 5 minutes, no coding experience needed. I'll walk you through every click.</p>
+  </div>
+
+  <!-- PREREQ -->
+  <div class="prereq">
+    <div class="prereq-title">Before we start, you need one thing:</div>
+    <p>A <strong>Claude Pro subscription</strong> ($20/mo) — sign up at <a href="https://claude.ai" target="_blank">claude.ai</a> if you haven't already. This gives you Claude Code access.</p>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <div class="step-badge">STEP 1</div>
+    <h2>Open PowerShell</h2>
+    <p>This is the command window we'll use. It's already on your computer.</p>
+    <ol class="instructions">
+      <li>Click the <strong>Start button</strong> (Windows icon, bottom-left corner)</li>
+      <li>Type the word <strong>powershell</strong></li>
+      <li>Click <strong>"Windows PowerShell"</strong> when it appears</li>
+      <li>A dark blue window opens — that's it, you're in!</li>
+    </ol>
+    <div class="expect">
+      <div class="expect-icon">&#10003;</div>
+      <div>You should see a dark window with text like <code>PS C:\Users\Sumit></code> and a blinking cursor. That means it's ready.</div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <div class="step-badge">STEP 2</div>
+    <h2>Install Claude Code</h2>
+    <p>Copy this command, paste it into PowerShell, and press Enter.</p>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-label">Paste this into PowerShell</span>
+        <button class="code-copy" onclick="copyCode(this, 'irm https://claude.ai/install.ps1 | iex')">Copy</button>
+      </div>
+      <pre>irm https://claude.ai/install.ps1 | iex</pre>
+    </div>
+    <ol class="instructions">
+      <li>Click the <strong>Copy</strong> button above (it'll say "Copied!")</li>
+      <li>Click inside the PowerShell window</li>
+      <li><strong>Right-click</strong> to paste (yes, right-click = paste in PowerShell)</li>
+      <li>Press <strong>Enter</strong></li>
+      <li>Wait about 30 seconds — it'll download and install everything</li>
+    </ol>
+    <div class="expect">
+      <div class="expect-icon">&#10003;</div>
+      <div>You'll see a success message when it's done. Now <strong>close this PowerShell window completely</strong> (click the X). We need to open a fresh one for the next step.</div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step">
+    <div class="step-badge">STEP 3</div>
+    <h2>Log In</h2>
+    <p>Open a <strong>new</strong> PowerShell window (same way as Step 1), then type:</p>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-label">Paste this into PowerShell</span>
+        <button class="code-copy" onclick="copyCode(this, 'claude')">Copy</button>
+      </div>
+      <pre>claude</pre>
+    </div>
+    <ol class="instructions">
+      <li>It will ask how you want to log in — choose <strong>"Claude.ai"</strong></li>
+      <li>Your browser opens automatically — log in with your Claude account</li>
+      <li>Click <strong>"Allow"</strong> to connect</li>
+      <li>Go back to PowerShell — you're logged in!</li>
+    </ol>
+    <div class="expect">
+      <div class="expect-icon">&#10003;</div>
+      <div>You'll see a welcome message and a prompt where you can start typing. Claude Code is ready to go.</div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step">
+    <div class="step-badge">STEP 4</div>
+    <h2>Try It Out</h2>
+    <p>You're now inside Claude Code. Just type what you want in plain English:</p>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-label">Try saying this</span>
+        <button class="code-copy" onclick="copyCode(this, 'What can you help me with?')">Copy</button>
+      </div>
+      <pre>What can you help me with?</pre>
+    </div>
+    <p>Claude will explain what it can do. Here are some things to try:</p>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-label">More things to try</span>
+      </div>
+      <pre>"Explain what files are in this folder"
+
+"Create a simple Python script that says hello"
+
+"Help me build a website landing page"</pre>
+    </div>
+    <div class="expect">
+      <div class="expect-icon">&#10003;</div>
+      <div>Claude reads your files, writes code, runs commands — all from this conversation. Just talk to it like you'd talk to a developer.</div>
+    </div>
+  </div>
+
+  <!-- CELEBRATION -->
+  <div class="celebration">
+    <div class="emoji">&#127881;</div>
+    <h2>That's it, Sumit!</h2>
+    <p>You have Claude Code running. It auto-updates, so you'll always have the latest version. Go build something.</p>
+  </div>
+
+  <!-- CHEAT SHEET -->
+  <div class="cheatsheet">
+    <h3>Quick Reference</h3>
+    <div class="cheat-row">
+      <span class="cheat-cmd">claude</span>
+      <span class="cheat-desc">Start a new session</span>
+    </div>
+    <div class="cheat-row">
+      <span class="cheat-cmd">claude --continue</span>
+      <span class="cheat-desc">Pick up where you left off</span>
+    </div>
+    <div class="cheat-row">
+      <span class="cheat-cmd">/help</span>
+      <span class="cheat-desc">See all commands (type inside Claude)</span>
+    </div>
+    <div class="cheat-row">
+      <span class="cheat-cmd">/cost</span>
+      <span class="cheat-desc">Check session cost</span>
+    </div>
+    <div class="cheat-row">
+      <span class="cheat-cmd">Ctrl+C twice</span>
+      <span class="cheat-desc">Exit Claude Code</span>
+    </div>
+  </div>
+
+  <!-- TROUBLESHOOTING -->
+  <div class="trouble-section">
+    <h2>Something not working?</h2>
+    <p>Click on your problem below — each one has a fix.</p>
+
+    <details>
+      <summary>PowerShell blocks the install ("Execution Policy" error)</summary>
+      <div class="details-content">
+        <p>Windows is being cautious. Paste this command first, press Enter, then try the install again:</p>
+        <pre>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</pre>
+        <p style="margin-top: 8px;">If it asks to confirm, type <strong>Y</strong> and press Enter.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>"claude" is not recognized after install</summary>
+      <div class="details-content">
+        <p>You probably didn't close and reopen PowerShell after installing. Fix:</p>
+        <ol>
+          <li><strong>Close ALL PowerShell windows</strong> (every single one)</li>
+          <li>Open a brand new PowerShell window</li>
+          <li>Type <code>claude</code> again</li>
+        </ol>
+        <p style="margin-top: 8px;">If it still doesn't work, just run the install command again — it's safe to re-run.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Browser doesn't open during login</summary>
+      <div class="details-content">
+        <ol>
+          <li>Try manually opening <strong>claude.ai</strong> in your browser and logging in there first</li>
+          <li>Then go back to PowerShell and try <code>claude</code> again</li>
+          <li>If your company uses a VPN — try disconnecting it temporarily</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>I don't see "Windows PowerShell" in my Start menu</summary>
+      <div class="details-content">
+        <p>Try this instead:</p>
+        <ol>
+          <li>Press <strong>Win + R</strong> on your keyboard (opens "Run" dialog)</li>
+          <li>Type <strong>powershell</strong></li>
+          <li>Press Enter</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>I see red error text during install</summary>
+      <div class="details-content">
+        <p>Most likely your internet connection hiccuped. Try:</p>
+        <ol>
+          <li>Make sure you're connected to the internet</li>
+          <li>Close PowerShell, open a new one</li>
+          <li>Paste and run the install command again</li>
+        </ol>
+        <p style="margin-top: 8px;">If it keeps failing, screenshot the error and send it to Alex — I'll help you debug.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I update Claude Code later?</summary>
+      <div class="details-content">
+        <p>You don't have to! Claude Code updates itself automatically in the background. Always up to date.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Made for Sumit by Alex — Feb 2026</p>
+    <p style="margin-top: 6px;">
+      <a href="https://claude.ai" target="_blank">claude.ai</a> &middot;
+      <a href="https://code.claude.com/docs" target="_blank">Official Docs</a>
+    </p>
+  </div>
+
+</div>
+
+<script>
+function copyCode(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+window.addEventListener('scroll', () => {
+  const s = document.documentElement.scrollTop;
+  const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('scrollProgress').style.width = (s / h * 100) + '%';
+});
+</script>
+
+</body>
+</html>
